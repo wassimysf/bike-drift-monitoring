@@ -29,9 +29,6 @@ This repository reproduces that situation end to end, explains it with evidence,
    the model learnt from (fixed reference), with a threshold calibrated on 2011 and validated on 2012 — and the
    WAPE SLO itself as the primary alert, since true counts arrive every hour.
 
-📄 Full report: [`docs/REPORT.md`](docs/REPORT.md) ([PDF](docs/REPORT.pdf)) · 🎓 Learning guide: [`docs/LEARNING_GUIDE.md`](docs/LEARNING_GUIDE.md)
-· 🎤 Demo script: [`docs/DEMO_SCRIPT.md`](docs/DEMO_SCRIPT.md) · ❓ Defence Q&A: [`docs/DEFENSE_QA.md`](docs/DEFENSE_QA.md)
-
 ---
 
 ## Architecture
