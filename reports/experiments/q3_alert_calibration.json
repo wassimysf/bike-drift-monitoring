@@ -1,0 +1,324 @@
+{
+  "feature_importance": {
+    "r24": 0.1616,
+    "weekday": 0.113,
+    "hr": 0.0761,
+    "workingday": 0.0388,
+    "temp": 0.0345,
+    "weathersit": 0.033,
+    "hum": 0.0317,
+    "windspeed": 0.0133,
+    "atemp": 0.0116,
+    "holiday": 0.0114
+  },
+  "auc_drift_share": [
+    {
+      "reference": "fixed",
+      "method": "default",
+      "auc": 0.5436210131332083
+    },
+    {
+      "reference": "fixed",
+      "method": "ks",
+      "auc": 0.4104127579737336
+    },
+    {
+      "reference": "fixed",
+      "method": "psi",
+      "auc": 0.48545966228893067
+    },
+    {
+      "reference": "fixed",
+      "method": "wasserstein",
+      "auc": 0.5436210131332083
+    },
+    {
+      "reference": "previous_year",
+      "method": "default",
+      "auc": 0.3712121212121212
+    },
+    {
+      "reference": "previous_year",
+      "method": "ks",
+      "auc": 0.3541666666666667
+    },
+    {
+      "reference": "previous_year",
+      "method": "psi",
+      "auc": 0.31060606060606055
+    },
+    {
+      "reference": "previous_year",
+      "method": "wasserstein",
+      "auc": 0.3768939393939394
+    },
+    {
+      "reference": "rolling",
+      "method": "default",
+      "auc": 0.5014071294559099
+    },
+    {
+      "reference": "rolling",
+      "method": "ks",
+      "auc": 0.49859287054409007
+    },
+    {
+      "reference": "rolling",
+      "method": "psi",
+      "auc": 0.450750469043152
+    },
+    {
+      "reference": "rolling",
+      "method": "wasserstein",
+      "auc": 0.4357410881801126
+    }
+  ],
+  "policies_2012": [
+    {
+      "label": "Out of the box (fixed, Evidently default)",
+      "alerts": 52,
+      "caught": 6,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.11538461538461539,
+      "recall": 1.0,
+      "ha": "right"
+    },
+    {
+      "label": "Rolling 4 weeks, Evidently default",
+      "alerts": 27,
+      "caught": 3,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.1111111111111111,
+      "recall": 0.5
+    },
+    {
+      "label": "Previous year, Evidently default",
+      "alerts": 24,
+      "caught": 1,
+      "degraded": 6,
+      "weeks": 50,
+      "precision": 0.041666666666666664,
+      "recall": 0.16666666666666666
+    },
+    {
+      "label": "Best calibrated drift share (rolling, default)",
+      "alerts": 8,
+      "caught": 2,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.25,
+      "recall": 0.3333333333333333
+    },
+    {
+      "label": "Importance-weighted drift (fixed, default)",
+      "alerts": 7,
+      "caught": 2,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.2857142857142857,
+      "recall": 0.3333333333333333
+    },
+    {
+      "label": "Fixed ref \u00b7 PSI(r24) \u2265 calibrated threshold",
+      "alerts": 4,
+      "caught": 3,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.75,
+      "recall": 0.5
+    },
+    {
+      "label": "Early warning: Mon\u2013Wed WAPE > SLO (Thursday)",
+      "alerts": 13,
+      "caught": 3,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.23076923076923078,
+      "recall": 0.5
+    },
+    {
+      "label": "Weekly WAPE SLO check (same time as the drift report)",
+      "alerts": 6,
+      "caught": 6,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 1.0,
+      "recall": 1.0
+    }
+  ],
+  "recommended_drift_rule": {
+    "reference": "fixed",
+    "method": "psi",
+    "column": "r24",
+    "threshold": 0.32505031877877094,
+    "alerts": 4,
+    "caught": 3,
+    "precision": 0.75,
+    "recall": 0.5,
+    "auc_all_weeks": 0.6660412757973734
+  },
+  "top_calibrated": [
+    {
+      "reference": "fixed",
+      "method": "ks",
+      "signal": "r24",
+      "threshold": 4.912993647993135,
+      "f1_calibration": 0.7272727272727273,
+      "auc_all_weeks": 0.728893058161351,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 3,
+      "caught": 3,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1_test": 0.6666666666666666
+    },
+    {
+      "reference": "fixed",
+      "method": "psi",
+      "signal": "r24",
+      "threshold": 0.32505031877877094,
+      "f1_calibration": 0.5454545454545454,
+      "auc_all_weeks": 0.6660412757973734,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 4,
+      "caught": 3,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.75,
+      "recall": 0.5,
+      "f1_test": 0.6
+    },
+    {
+      "reference": "fixed",
+      "method": "wasserstein",
+      "signal": "r24",
+      "threshold": 0.4423476231694199,
+      "f1_calibration": 0.6,
+      "auc_all_weeks": 0.7823639774859287,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 2,
+      "caught": 2,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1_test": 0.5
+    },
+    {
+      "reference": "fixed",
+      "method": "default",
+      "signal": "r24",
+      "threshold": 0.4423476231694199,
+      "f1_calibration": 0.6,
+      "auc_all_weeks": 0.7823639774859287,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 2,
+      "caught": 2,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1_test": 0.5
+    },
+    {
+      "reference": "rolling",
+      "method": "wasserstein",
+      "signal": "r24",
+      "threshold": 0.2742043383867876,
+      "f1_calibration": 0.5555555555555556,
+      "auc_all_weeks": 0.7410881801125704,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 7,
+      "caught": 3,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.42857142857142855,
+      "recall": 0.5,
+      "f1_test": 0.46153846153846156
+    },
+    {
+      "reference": "previous_year",
+      "method": "psi",
+      "signal": "temp",
+      "threshold": 1.5851747626409816,
+      "f1_calibration": 0.3076923076923077,
+      "auc_all_weeks": 0.6515151515151516,
+      "test_period": "2012-07-02..2012-12-24",
+      "alerts": 11,
+      "caught": 3,
+      "degraded": 4,
+      "weeks": 26,
+      "precision": 0.2727272727272727,
+      "recall": 0.75,
+      "f1_test": 0.4
+    },
+    {
+      "reference": "rolling",
+      "method": "ks",
+      "signal": "r24",
+      "threshold": 3.633651397828501,
+      "f1_calibration": 0.6153846153846154,
+      "auc_all_weeks": 0.648217636022514,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 4,
+      "caught": 2,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1_test": 0.4
+    },
+    {
+      "reference": "rolling",
+      "method": "default",
+      "signal": "r24",
+      "threshold": 3.633651397828501,
+      "f1_calibration": 0.6153846153846154,
+      "auc_all_weeks": 0.648217636022514,
+      "test_period": "2012-01-02..2012-12-24",
+      "alerts": 4,
+      "caught": 2,
+      "degraded": 6,
+      "weeks": 52,
+      "precision": 0.5,
+      "recall": 0.3333333333333333,
+      "f1_test": 0.4
+    },
+    {
+      "reference": "previous_year",
+      "method": "default",
+      "signal": "hum",
+      "threshold": 2.1900239870556577,
+      "f1_calibration": 0.17391304347826086,
+      "auc_all_weeks": 0.5757575757575757,
+      "test_period": "2012-07-02..2012-12-24",
+      "alerts": 17,
+      "caught": 4,
+      "degraded": 4,
+      "weeks": 26,
+      "precision": 0.23529411764705882,
+      "recall": 1.0,
+      "f1_test": 0.38095238095238093
+    },
+    {
+      "reference": "previous_year",
+      "method": "ks",
+      "signal": "hum",
+      "threshold": 2.1900239870556577,
+      "f1_calibration": 0.17391304347826086,
+      "auc_all_weeks": 0.5757575757575757,
+      "test_period": "2012-07-02..2012-12-24",
+      "alerts": 17,
+      "caught": 4,
+      "degraded": 4,
+      "weeks": 26,
+      "precision": 0.23529411764705882,
+      "recall": 1.0,
+      "f1_test": 0.38095238095238093
+    }
+  ]
+}

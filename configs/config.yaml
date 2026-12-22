@@ -1,0 +1,66 @@
+# ---------------------------------------------------------------------------
+# M3 — Batch drift reports and the statistics trap (UCI Bike Sharing, hourly)
+# Single source of truth for every date, feature, threshold and seed.
+# Change a value here, re-run `make all`, and every number in the report moves.
+# ---------------------------------------------------------------------------
+seed: 42
+
+data:
+  raw_path: data/raw/hour.csv
+  # sha256 of the official UCI hour.csv (17,379 rows, 3,292,679 rentals)
+  sha256: e03de4ee4ef4dc376ac6e04bf829673c6269e8eba5c60fa121640fa2f829504f
+  expected_rows: 17379
+  expected_total_cnt: 3292679
+
+periods:
+  # The brief: train on January–February 2011; the following weeks are production.
+  # The first 7 days only serve as lag history (the model uses lags of 1–7 days).
+  history_start: "2011-01-01"
+  train_start: "2011-01-08"
+  # Time-ordered hold-out inside the training period (never shuffled).
+  val_start: "2011-02-15"
+  train_end: "2011-03-01"        # exclusive: training data = 2011-01-08 .. 2011-02-28
+  production_end: "2012-12-31"   # exclusive: last full ISO week ends Sunday 2012-12-30
+  # Weeks are ISO weeks (Monday 00:00 -> Sunday 23:00). The first production week
+  # is the first FULL week after training: Monday 2011-03-07. The partial week
+  # 2011-03-01..03-06 is scored but not reported, so every report covers 7 days.
+  first_production_week: "2011-03-07"
+
+model:
+  name: bike-demand-regressor
+  alias: champion
+  target_transform: log_ratio_to_weekly_baseline
+  categorical: [hr, weekday, weathersit]
+  features: [hr, weekday, workingday, holiday, weathersit, temp, atemp, hum, windspeed, r24]
+  # Hyper-parameter grid searched with rolling-origin CV inside the training period.
+  grid:
+    learning_rate: [0.03, 0.05, 0.1]
+    max_leaf_nodes: [7, 15, 31]
+    l2_regularization: [0.0, 1.0]
+  max_iter: 300
+
+monitoring:
+  # Columns checked by the weekly drift report = the model inputs + its output.
+  drift_columns: [hr, weekday, workingday, holiday, weathersit, temp, atemp, hum, windspeed, r24, prediction]
+  numerical: [temp, atemp, hum, windspeed, r24, prediction]
+  categorical: [hr, weekday, workingday, holiday, weathersit]
+  evidently_drift_share: 0.5      # Evidently default: dataset drift if >= 50% of columns drift
+  rolling_weeks: 4
+  # Degradation SLO: a week is "really degraded" when its WAPE (MAE / mean demand)
+  # is more than 25% above the validated WAPE of the model version.
+  slo_tolerance: 0.25
+  slo_sensitivity: [0.15, 0.25, 0.40]
+
+paths:
+  artifacts: artifacts
+  reports: reports
+  figures: docs/figures
+  prediction_db: artifacts/predictions.db
+
+mlflow:
+  # Overridden by the MLFLOW_TRACKING_URI environment variable (Docker sets it
+  # to http://mlflow:5000). Locally: SQLite backend (needed for the model
+  # registry and aliases) + artifacts under ./mlruns/artifacts.
+  tracking_uri: sqlite:///mlruns/mlflow.db
+  experiment_training: m3-training
+  experiment_monitoring: m3-weekly-monitoring

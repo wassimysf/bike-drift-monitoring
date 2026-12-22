@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+mlruns/
+artifacts/*
+!artifacts/.gitkeep
+reports/evidently/
+*.db
+.venv/
+.DS_Store

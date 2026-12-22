@@ -1,0 +1,187 @@
+{
+  "weeks": 95,
+  "degraded_weeks": 13,
+  "slo_wape_threshold": 0.339017,
+  "fixed_reference_confusion": [
+    {
+      "method": "default",
+      "tests_used": "jensenshannon/wasserstein",
+      "weeks": 95,
+      "flagged_dataset_drift": 95,
+      "flagged_any_column": 95,
+      "degraded": 13,
+      "flagged_and_degraded": 13,
+      "precision": 0.1368421052631579,
+      "recall": 1.0,
+      "mean_drift_share": 0.6755980861244021,
+      "column_alerts_total": 706
+    },
+    {
+      "method": "ks",
+      "tests_used": "chisquare/ks",
+      "weeks": 95,
+      "flagged_dataset_drift": 94,
+      "flagged_any_column": 95,
+      "degraded": 13,
+      "flagged_and_degraded": 13,
+      "precision": 0.13829787234042554,
+      "recall": 1.0,
+      "mean_drift_share": 0.6937799043062202,
+      "column_alerts_total": 725
+    },
+    {
+      "method": "psi",
+      "tests_used": "psi",
+      "weeks": 95,
+      "flagged_dataset_drift": 95,
+      "flagged_any_column": 95,
+      "degraded": 13,
+      "flagged_and_degraded": 13,
+      "precision": 0.1368421052631579,
+      "recall": 1.0,
+      "mean_drift_share": 0.6631578947368421,
+      "column_alerts_total": 693
+    },
+    {
+      "method": "wasserstein",
+      "tests_used": "jensenshannon/wasserstein",
+      "weeks": 95,
+      "flagged_dataset_drift": 95,
+      "flagged_any_column": 95,
+      "degraded": 13,
+      "flagged_and_degraded": 13,
+      "precision": 0.1368421052631579,
+      "recall": 1.0,
+      "mean_drift_share": 0.6755980861244021,
+      "column_alerts_total": 706
+    }
+  ],
+  "slo_sensitivity_degraded_weeks": {
+    "0.15": 22,
+    "0.25": 13,
+    "0.4": 9
+  },
+  "raw_mae_rule_degraded_weeks": 91,
+  "naive_model_weeks_breaching_slo": 89,
+  "naive_model_mean_wape": 0.5136837113778072,
+  "champion_mean_wape": 0.28907330404190784,
+  "degraded_week_context": [
+    {
+      "week": "2011-04-11",
+      "wape": 0.374,
+      "skill": 0.117,
+      "holiday_days": 1,
+      "max_temp_celsius": 30.3,
+      "hours_heavy_weather": 27,
+      "missing_hours": 1
+    },
+    {
+      "week": "2011-07-04",
+      "wape": 0.342,
+      "skill": -0.003,
+      "holiday_days": 1,
+      "max_temp_celsius": 35.3,
+      "hours_heavy_weather": 4,
+      "missing_hours": 0
+    },
+    {
+      "week": "2011-07-18",
+      "wape": 0.451,
+      "skill": -0.352,
+      "holiday_days": 0,
+      "max_temp_celsius": 39.4,
+      "hours_heavy_weather": 2,
+      "missing_hours": 0
+    },
+    {
+      "week": "2011-08-22",
+      "wape": 0.401,
+      "skill": -0.088,
+      "holiday_days": 0,
+      "max_temp_celsius": 32.8,
+      "hours_heavy_weather": 12,
+      "missing_hours": 13
+    },
+    {
+      "week": "2011-09-05",
+      "wape": 0.424,
+      "skill": 0.346,
+      "holiday_days": 1,
+      "max_temp_celsius": 30.3,
+      "hours_heavy_weather": 59,
+      "missing_hours": 2
+    },
+    {
+      "week": "2011-10-24",
+      "wape": 0.409,
+      "skill": 0.125,
+      "holiday_days": 0,
+      "max_temp_celsius": 23.8,
+      "hours_heavy_weather": 35,
+      "missing_hours": 0
+    },
+    {
+      "week": "2011-12-19",
+      "wape": 0.474,
+      "skill": 0.018,
+      "holiday_days": 0,
+      "max_temp_celsius": 20.5,
+      "hours_heavy_weather": 14,
+      "missing_hours": 1
+    },
+    {
+      "week": "2012-02-27",
+      "wape": 0.347,
+      "skill": 0.211,
+      "holiday_days": 0,
+      "max_temp_celsius": 24.6,
+      "hours_heavy_weather": 21,
+      "missing_hours": 1
+    },
+    {
+      "week": "2012-06-18",
+      "wape": 0.349,
+      "skill": -0.118,
+      "holiday_days": 0,
+      "max_temp_celsius": 37.7,
+      "hours_heavy_weather": 7,
+      "missing_hours": 0
+    },
+    {
+      "week": "2012-07-02",
+      "wape": 0.388,
+      "skill": -0.402,
+      "holiday_days": 1,
+      "max_temp_celsius": 41.0,
+      "hours_heavy_weather": 4,
+      "missing_hours": 0
+    },
+    {
+      "week": "2012-11-19",
+      "wape": 0.439,
+      "skill": 0.058,
+      "holiday_days": 1,
+      "max_temp_celsius": 20.5,
+      "hours_heavy_weather": 0,
+      "missing_hours": 0
+    },
+    {
+      "week": "2012-12-17",
+      "wape": 0.398,
+      "skill": 0.034,
+      "holiday_days": 0,
+      "max_temp_celsius": 20.5,
+      "hours_heavy_weather": 13,
+      "missing_hours": 0
+    },
+    {
+      "week": "2012-12-24",
+      "wape": 0.704,
+      "skill": 0.278,
+      "holiday_days": 1,
+      "max_temp_celsius": 16.4,
+      "hours_heavy_weather": 32,
+      "missing_hours": 2
+    }
+  ]
+}

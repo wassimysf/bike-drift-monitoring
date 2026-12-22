@@ -1,0 +1,115 @@
+# M3 — Batch drift reports and the statistics trap
+#
+#   docker compose up --build        # full demo: train -> serve -> replay -> weekly reports
+#
+#   MLflow      http://localhost:5001   experiments, model registry (@champion), weekly metrics
+#               (host port 5001: on macOS, port 5000 is taken by AirPlay Receiver;
+#                change it with MLFLOW_PORT=xxxx docker compose up)
+#   API         http://localhost:8000/docs   FastAPI inference service
+#   Dashboard   http://localhost:8501   week-by-week drift vs MAE, the statistics trap, calibration
+#   Reports     http://localhost:8080   every weekly Evidently HTML report
+#
+# Start order is enforced with healthchecks and `service_completed_successfully`.
+
+x-app: &app
+  build:
+    context: .
+    dockerfile: docker/Dockerfile
+    args:
+      # Override to use an internal registry mirror, e.g. PYTHON_IMAGE=registry.corp/python:3.13-slim
+      PYTHON_IMAGE: ${PYTHON_IMAGE:-python:3.13-slim}
+      # Linux hosts: set APP_UID=$(id -u) so bind-mounted ./reports stays writable
+      APP_UID: ${APP_UID:-1000}
+  image: bikemon:1.0.0
+  pull_policy: build   # local image: build it, never try to pull it from Docker Hub
+  environment:
+    MLFLOW_TRACKING_URI: http://mlflow:5000
+    PREDICTION_DB: /app/artifacts/predictions.db
+  volumes:
+    - ./artifacts:/app/artifacts
+    - ./reports:/app/reports
+    - ./docs/figures:/app/docs/figures
+
+services:
+  mlflow:
+    <<: *app
+    container_name: m3-mlflow
+    command: >
+      mlflow server --host 0.0.0.0 --port 5000
+      --backend-store-uri sqlite:////mlflow/mlflow.db
+      --artifacts-destination /mlflow/artifacts
+      --serve-artifacts
+      --allowed-hosts "mlflow,mlflow:5000,localhost,localhost:5000,127.0.0.1,127.0.0.1:5000,localhost:${MLFLOW_PORT:-5001},127.0.0.1:${MLFLOW_PORT:-5001}"
+    environment: {}
+    volumes:
+      - mlflow-data:/mlflow
+    # Containers reach MLflow at mlflow:5000; your browser at localhost:${MLFLOW_PORT:-5001}.
+    ports: ["${MLFLOW_PORT:-5001}:5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:5000/health')"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  trainer:
+    <<: *app
+    container_name: m3-trainer
+    command: python -m bikemon.train
+    depends_on:
+      mlflow: {condition: service_healthy}
+    restart: "no"
+
+  api:
+    <<: *app
+    container_name: m3-api
+    command: uvicorn service.app:app --host 0.0.0.0 --port 8000
+    depends_on:
+      trainer: {condition: service_completed_successfully}
+    ports: ["8000:8000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import json,urllib.request;assert json.load(urllib.request.urlopen('http://localhost:8000/health'))['status']=='ok'"]
+      interval: 5s
+      timeout: 5s
+      retries: 60
+
+  replay:
+    <<: *app
+    container_name: m3-replay
+    command: python scripts/replay.py --url http://api:8000 --speed ${REPLAY_SPEED:-10}
+    depends_on:
+      api: {condition: service_healthy}
+    restart: "no"
+
+  monitor:
+    <<: *app
+    container_name: m3-monitor
+    # The weekly batch job, polling the prediction log for newly completed weeks.
+    command: python -m bikemon.batch --source log --loop --interval 15
+    depends_on:
+      api: {condition: service_healthy}
+
+  dashboard:
+    <<: *app
+    container_name: m3-dashboard
+    command: streamlit run dashboard/app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true
+    depends_on:
+      mlflow: {condition: service_healthy}
+    ports: ["8501:8501"]
+
+  reports:
+    <<: *app
+    container_name: m3-reports
+    command: python -m http.server 8080 --directory /app/reports
+    ports: ["8080:8080"]
+
+  # One-shot analysis for the report questions:  docker compose run --rm experiments
+  experiments:
+    <<: *app
+    container_name: m3-experiments
+    command: python -m bikemon.experiments.run_all
+    profiles: ["experiments"]
+    depends_on:
+      mlflow: {condition: service_healthy}
+
+volumes:
+  mlflow-data:
