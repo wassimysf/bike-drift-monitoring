@@ -53,7 +53,7 @@ mlflow-ui: ## MLflow UI on :5000 over the local registry
 # ------------------------------------------------------------------ Docker
 up: ## full stack: mlflow -> trainer -> api -> replay + monitor, dashboard, reports
 	docker compose up --build -d
-	@echo "MLflow http://localhost:5000 | API http://localhost:8000/docs | Dashboard http://localhost:8501 | Reports http://localhost:8080"
+	@echo "MLflow http://localhost:5001 | API http://localhost:8000/docs | Dashboard http://localhost:8501 | Reports http://localhost:8080"
 
 logs: ## follow replay + monitor logs
 	docker compose logs -f replay monitor

@@ -1,4 +1,4 @@
-# M3 — Batch drift reports and the statistics trap
+# Bike Drift Monitoring: batch drift reports and the statistics trap
 
 **MLOps · ESIB · Fall 2026** — UCI Bike Sharing (hourly), weekly Evidently drift reports, MLflow registry,
 FastAPI service, Docker Compose.
@@ -56,7 +56,7 @@ flowchart LR
 
 | Service | Port | Role |
 |---|---|---|
-| `mlflow` | 5000 | tracking server + model registry (`bike-demand-regressor@champion`) |
+| `mlflow` | 5001 | tracking server + model registry (`bike-demand-regressor@champion`) |
 | `trainer` | — | one-shot: CV, validation, registration, reference dataset |
 | `api` | 8000 | FastAPI: `/predict`, `/predict/batch`, `/feedback`, `/reload`, `/metrics`, `/docs` |
 | `replay` | — | replays 2011–2012 in time order as a day-ahead planning loop |
@@ -74,7 +74,7 @@ docker compose logs -f replay monitor # watch weeks being monitored live
 docker compose run --rm experiments   # Q1–Q3 analyses + figures (after the monitor has caught up)
 ```
 
-Then open MLflow (http://localhost:5000), the API docs (http://localhost:8000/docs), the dashboard
+Then open MLflow (http://localhost:5001), the API docs (http://localhost:8000/docs), the dashboard
 (http://localhost:8501) and the reports (http://localhost:8080).
 `REPLAY_SPEED=20 docker compose up -d` replays 20 simulated days per second (default 10).
 Linux hosts whose user is not UID 1000: `APP_UID=$(id -u) docker compose up --build -d`.
@@ -112,7 +112,7 @@ dashboard/app.py             Streamlit dashboard
 docker/Dockerfile            one pinned image for every service
 docker-compose.yml           the full stack
 tests/                       data integrity, leakage, drift semantics, API contract, skew, dashboard
-docs/                        report, learning guide, demo script, defence Q&A, figures, evidence
+docs/                        report, figures, evidence
 reports/                     generated: weekly_summary.{parquet,csv}, Evidently HTML, experiment outputs
 ```
 
